@@ -9,7 +9,7 @@ code, fixtures, tests or commit messages. Fixtures use invented names.
 
 Consumers install it as a Git dependency pinned to a tag, `#v<version>`. A release is a tag
 `v<version>` matching `package.json`; renaming a command, changing its arguments or moving an
-exported file is a release whose commit names the change.
+exported file is a release whose commit names the change. After the tag, run `bun run raise-all`: it raises every consumer checkout on the machine, and an agent opens only a consumer it reports red. A change of devDependencies alone ships nothing and is no release.
 
 ## Layout
 
