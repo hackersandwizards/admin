@@ -116,7 +116,7 @@
   },
   "overrides": {
     "katex": "0.19.1",
-    "minimatch": "11.0.9",
+    "minimatch": "11.0.10",
     "postcss-selector-parser": "7.2.1",
     "qs": "6.17.1"
   },
