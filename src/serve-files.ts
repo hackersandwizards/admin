@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
-import { gitAsync, gitBytes } from "./git.ts";
+import { checkoutLocation, gitAsync, gitBytes } from "./git.ts";
 
 // Specimen pages link brand's stylesheets under node_modules, which no commit holds, so the
 // installed file answers only when its real path stays in the checkout's node_modules.
@@ -22,11 +22,16 @@ export function lfsPointerOid(blob: Buffer): string | undefined {
 }
 
 export async function readCommittedFile(repo: string, path: string): Promise<Buffer | undefined> {
-  const blob = await gitBytes(repo, ["cat-file", "blob", `HEAD:${path}`]);
+  const { checkout, prefix } = checkoutLocation(repo);
+  const file = prefix ? `${prefix}/${path}` : path;
+  const blob = await gitBytes(checkout, ["cat-file", "blob", `HEAD:${file}`]);
   if (!blob) return undefined;
   const oid = lfsPointerOid(blob);
   if (!oid) return blob;
-  const common = resolve(repo, (await gitAsync(repo, ["rev-parse", "--git-common-dir"])).trim());
+  const common = resolve(
+    checkout,
+    (await gitAsync(checkout, ["rev-parse", "--git-common-dir"])).trim(),
+  );
   const object = join(common, "lfs/objects", oid.slice(0, 2), oid.slice(2, 4), oid);
   return existsSync(object) ? readFileSync(object) : undefined;
 }

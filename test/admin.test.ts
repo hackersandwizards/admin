@@ -12,6 +12,8 @@ import { fetchedAt, treeSource } from "../src/git.ts";
 import { readItems } from "../src/item-source.ts";
 import { renderDocMarkdown } from "../src/markdown.ts";
 import { readRepo } from "../src/repo.ts";
+import { readRepoFile } from "../src/serve-files.ts";
+import { formatCopyLine } from "../site/src/answer-rules.ts";
 import { fileHref } from "../src/repo-paths.ts";
 import { withLinks } from "../site/src/data.ts";
 import {
@@ -445,6 +447,44 @@ describe("hub", () => {
     const root = dirname(repo);
     sh(root, "git", "clone", "-q", repo, join(root, ".hidden"));
     expect(await findRepos(root)).toEqual([repo]);
+  });
+
+  test("finds and reads a nested record folder from HEAD", async () => {
+    const repo = repoFrom("spoke");
+    const folder = "docs/projects/sample-records";
+    const nested = join(repo, folder);
+    const work = "docs/agent-work";
+    const report = `${work}/2026-01-01-sample.md`;
+    const image = `${work}/items/goal/sample.png`;
+    mkdirSync(join(nested, work, "items"), { recursive: true });
+    cpSync(join(repo, work, "items/goal.md"), join(nested, work, "items/goal.md"));
+    writeFileSync(join(nested, report), "# Sample report");
+    mkdirSync(dirname(join(nested, image)), { recursive: true });
+    writeFileSync(join(nested, image), "committed image bytes");
+    sh(repo, "git", "add", folder);
+    commit(repo, "nested records");
+    rmSync(nested, { recursive: true });
+    mkdirSync(join(repo, "draft", work, "items"), { recursive: true });
+    writeFileSync(join(repo, "draft", work, "items/goal.md"), "uncommitted");
+
+    expect(await findRepos(dirname(repo))).toEqual([repo, nested]);
+
+    const entry = await readRepo(nested);
+    expect(entry).toMatchObject({
+      key: "spoke-sample-records",
+      items: [{ id: "goal", changed: Number(sh(repo, "git", "log", "-1", "--format=%ct")) }],
+      reports: [{ title: "Sample report" }],
+      workFiles: [report, `${work}/items/goal.md`, image],
+    });
+    expect((await readRepoFile(entry.path, image))?.toString()).toBe("committed image bytes");
+    expect((await readRepo(repo)).docs.map(({ path }) => path)).not.toContain(
+      `${folder}/${report}`,
+    );
+
+    const item = defined(siteData([entry]).repos[0]?.items[0], "Nested item missing from hub");
+    expect(formatCopyLine(`${item.repo}:${item.id}`, { at: "", note: "Sample note" }, "")).toBe(
+      "spoke-sample-records:goal: Sample note",
+    );
   });
 
   describe("hub discovery and committed design system", () => {

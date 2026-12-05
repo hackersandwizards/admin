@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import type { Source } from "./item-source.ts";
 
 export type Commit = { hash: string; time: number; subject: string };
@@ -13,6 +13,13 @@ export const cleanGitEnv = (env: NodeJS.ProcessEnv) =>
   >;
 
 export const gitEnv = cleanGitEnv(process.env);
+
+export function checkoutLocation(folder: string) {
+  const full = resolve(folder);
+  for (let dir = full; dir !== dirname(dir); dir = dirname(dir))
+    if (existsSync(join(dir, ".git"))) return { checkout: dir, prefix: relative(dir, full) };
+  return { checkout: folder, prefix: "" };
+}
 
 export const git = (cwd: string, ...args: string[]) => {
   const r = Bun.spawnSync(["git", "-C", cwd, ...args], { stderr: "ignore", env: gitEnv });
@@ -66,8 +73,12 @@ export function parseBatchBlobs(batch: Buffer, paths: readonly string[]): Map<st
 }
 
 // A git call that fails throws, so a repository that cannot be read never shows as an empty one.
-export async function headSource(repo: string, want: (path: string) => boolean): Promise<Source> {
-  const listed = await gitBytes(repo, ["ls-tree", "-r", "-z", "HEAD"]);
+export async function headSource(
+  repo: string,
+  want: (path: string) => boolean,
+  prefix = "",
+): Promise<Source> {
+  const listed = await gitBytes(repo, ["ls-tree", "-r", "-z", prefix ? `HEAD:${prefix}` : "HEAD"]);
   if (!listed) throw new Error("git ls-tree HEAD failed");
   const entries = parseTreeBlobs(listed);
   const wanted = entries.filter(({ path }) => want(path));
@@ -118,12 +129,14 @@ export async function readCommits(repo: string, args: string[]): Promise<Commit[
   return parseCommitLog(await gitAsync(repo, ["log", "--format=%h%x09%ct%x09%s", ...args]));
 }
 
-export async function readGitMetadata(repo: string, workDir: string) {
+export async function readGitMetadata(repo: string, workDir: string, prefix = "") {
+  const workPath = prefix ? `:(literal)${prefix}/${workDir}` : workDir;
+  const relativeNames = prefix ? [`--relative=${prefix}`] : [];
   const [workLog, head, behind, trackingLog, log, fetched] = await Promise.all([
-    gitAsync(repo, ["log", "-z", "--format=@%ct", "--name-only", "--", workDir]),
+    gitAsync(repo, ["log", "-z", "--format=@%ct", "--name-only", ...relativeNames, "--", workPath]),
     gitAsync(repo, ["rev-parse", "--short", "HEAD"]),
     gitBytes(repo, ["rev-list", "--count", "HEAD..@{push}"]),
-    readCommits(repo, ["-n", "60", "--", workDir]),
+    readCommits(repo, ["-n", "60", "--", workPath]),
     readCommits(repo, ["-n", "60"]),
     fetchedAt(repo),
   ]);

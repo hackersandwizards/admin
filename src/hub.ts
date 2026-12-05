@@ -51,29 +51,38 @@ export async function findRepos(root: string, depth = 6): Promise<string[]> {
   };
   await visit(root, 0);
   checkouts.sort();
-  // One process per checkout answers both: the items entry's type, then package.json's text.
-  const origins = await Promise.all(
+  const suffix = `/${ITEMS_DIR}`;
+  const entries = await Promise.all(
     checkouts.map(async (dir) => {
-      const out = await gitAsync(
-        dir,
-        ["cat-file", "--batch"],
-        `HEAD:${ITEMS_DIR}\nHEAD:package.json\n`,
-      );
-      if (!/^\S+ tree /.test(out) && !out.includes('"@hackersandwizards/')) return undefined;
-      return (await gitAsync(dir, ["config", "--get", "remote.origin.url"])).trim() || dir;
+      const [out, trees] = await Promise.all([
+        gitAsync(dir, ["cat-file", "--batch"], `HEAD:${ITEMS_DIR}\nHEAD:package.json\n`),
+        gitAsync(dir, ["ls-tree", "-rdz", "--name-only", "HEAD"]),
+      ]);
+      const nested = trees
+        .split("\0")
+        .filter((p) => p.endsWith(suffix))
+        .map((p) => join(dir, p.slice(0, -suffix.length)));
+      const paths =
+        /^\S+ tree /.test(out) || out.includes('"@hackersandwizards/') ? [dir, ...nested] : nested;
+      if (!paths.length) return undefined;
+      const origin = (await gitAsync(dir, ["config", "--get", "remote.origin.url"])).trim() || dir;
+      return { origin, dir, paths };
     }),
   );
   // Clones sharing an origin count once: the one whose .git is a directory, not a worktree link.
-  const byOrigin = new Map<string, string>();
-  checkouts.forEach((p, n) => {
-    const origin = origins[n];
-    if (!origin) return;
-    const had = byOrigin.get(origin);
+  const byOrigin = new Map<string, { dir: string; paths: string[] }>();
+  for (const entry of entries) {
+    if (!entry) continue;
+    const had = byOrigin.get(entry.origin);
     if (
       !had ||
-      (!statSync(join(had, ".git")).isDirectory() && statSync(join(p, ".git")).isDirectory())
+      (!statSync(join(had.dir, ".git")).isDirectory() &&
+        statSync(join(entry.dir, ".git")).isDirectory())
     )
-      byOrigin.set(origin, p);
-  });
-  return [...byOrigin.values()].sort((a, b) => basename(a).localeCompare(basename(b)));
+      byOrigin.set(entry.origin, entry);
+  }
+  const selected = [...byOrigin.values()].sort((a, b) =>
+    basename(a.dir).localeCompare(basename(b.dir)),
+  );
+  return [...new Set(selected.flatMap(({ paths }) => paths))];
 }

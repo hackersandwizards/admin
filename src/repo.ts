@@ -1,5 +1,5 @@
 import { basename } from "node:path";
-import { headSource, readGitMetadata, type Commit } from "./git.ts";
+import { checkoutLocation, headSource, readGitMetadata, type Commit } from "./git.ts";
 import { ITEMS_DIR, WORK_DIR, type Item } from "./items.ts";
 import { readItems, type Source } from "./item-source.ts";
 import { extractTitle, renderDocMarkdown } from "./markdown.ts";
@@ -11,7 +11,7 @@ import {
   type Link,
   type Product,
 } from "./repo-config.ts";
-import { IMAGE } from "./repo-paths.ts";
+import { asKey, IMAGE } from "./repo-paths.ts";
 
 export type Report = Doc & {
   stem: string;
@@ -60,7 +60,8 @@ export type RepoData = {
 
 const AGENT = /^\.claude\/agents\/[^/]+\.md$/;
 const SCRIPT = /^(scripts|bin)\/.+\.(ts|js|mjs|sh|py)$/;
-const isDoc = (p: string) => /\.md$/i.test(p) && (p.startsWith("docs/") || !p.includes("/"));
+const isDoc = (p: string) =>
+  /\.md$/i.test(p) && (p.startsWith("docs/") || !p.includes("/")) && !p.includes(`/${WORK_DIR}/`);
 export const wantsRepoFile = (p: string) =>
   p === "package.json" ||
   p === ADMIN_FILE ||
@@ -183,9 +184,10 @@ export function readAgentNames(src: Source): string[] {
 }
 
 export async function readRepo(repo: string, source?: Source): Promise<RepoData> {
+  const { checkout, prefix } = source ? { checkout: repo, prefix: "" } : checkoutLocation(repo);
   const [src, gitMeta] = await Promise.all([
-    source ?? headSource(repo, wantsRepoFile),
-    readGitMetadata(repo, WORK_DIR),
+    source ?? headSource(checkout, wantsRepoFile, prefix),
+    readGitMetadata(checkout, WORK_DIR, prefix),
   ]);
   const { items, defects: itemDefects } = readItems(src);
   const config = readRepoConfig(repo, src);
@@ -197,8 +199,8 @@ export async function readRepo(repo: string, source?: Source): Promise<RepoData>
   const scripts = readScriptFiles(src);
   const agents = readAgentNames(src);
   return {
-    key: config.key,
-    label: config.label,
+    key: prefix ? `${asKey(basename(checkout))}-${config.key}` : config.key,
+    label: prefix ? undefined : config.label,
     path: repo,
     head: gitMeta.head,
     behind: gitMeta.behind,

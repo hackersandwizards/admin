@@ -1,5 +1,5 @@
 import { basename } from "node:path";
-import { fetchedAt, gitAsync } from "./git.ts";
+import { checkoutLocation, fetchedAt, gitAsync } from "./git.ts";
 import { findRepos } from "./hub.ts";
 import { readRepo, type RepoData } from "./repo.ts";
 
@@ -28,10 +28,11 @@ export interface RepoCache {
 }
 
 export async function stateOfRepo(repo: string) {
+  const { checkout } = checkoutLocation(repo);
   const [refs, pushTip, fetched] = await Promise.all([
-    gitAsync(repo, ["show-ref", "--head"]),
-    gitAsync(repo, ["rev-parse", "--verify", "--quiet", "@{push}"]),
-    fetchedAt(repo),
+    gitAsync(checkout, ["show-ref", "--head"]),
+    gitAsync(checkout, ["rev-parse", "--verify", "--quiet", "@{push}"]),
+    fetchedAt(checkout),
   ]);
   return { state: [refs, pushTip, fetched ? "fetched" : ""].join("\n"), fetched };
 }
