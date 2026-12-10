@@ -7,8 +7,8 @@ This repo is public on GitHub (`github.com/hackersandwizards/admin`), its histor
 holds code only: no real item, report, client, person, deal, price or Company OS screenshot, in
 code, fixtures, tests or commit messages. Fixtures use invented names.
 
-Consumers install it as a Git dependency pinned to a tag, `#v<version>`. A release is a tag
-`v<version>` matching `package.json`; renaming a command, changing its arguments or moving an
+Consumers install it as a Git dependency pinned to a tag, `#v<version>`. A release is a lightweight tag
+`v<version>` (`git tag`, never `-a`) matching `package.json`; renaming a command, changing its arguments or moving an
 exported file is a release whose commit names the change. After the tag, run `bun run raise-all`: it raises every consumer checkout on the machine, and an agent opens only a consumer it reports red. A change of devDependencies alone ships nothing and is no release.
 
 ## Layout
