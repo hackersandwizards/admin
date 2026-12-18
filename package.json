@@ -1,6 +1,6 @@
 {
   "name": "@hackersandwizards/admin",
-  "version": "1.44.0",
+  "version": "1.44.1",
   "private": true,
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
@@ -115,10 +115,11 @@
     }
   },
   "overrides": {
+    "css-what": "8.1.0",
     "katex": "0.19.1",
-    "minimatch": "11.0.10",
+    "minimatch": "11.0.18",
     "postcss-selector-parser": "7.2.1",
-    "qs": "6.17.1"
+    "qs": "6.17.2"
   },
   "admin": {
     "label": "Admin engine"

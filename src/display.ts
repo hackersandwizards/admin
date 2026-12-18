@@ -1,11 +1,4 @@
-// A moment as a reader names it, "10 Nov, 09:05", in the machine's time zone.
-export const when = (ms: number) =>
-  new Date(ms).toLocaleString("en-GB", {
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+export { shortDateTime as when } from "../site/src/time.ts";
 
 // What admin-serve resizes a committed image to: a review tile's 16:9 box (the page's aspect-video),
 // and twice it for a 2x screen.
