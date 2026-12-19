@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 The admin engine, `@hackersandwizards/admin`: serves the hub across all repositories and checks item
-files. The concept and its decisions are in os `docs/agent-work/2026-11-02-admin-engine.md`.
+files.
 
 This repo is public on GitHub (`github.com/hackersandwizards/admin`), its history included. It
 holds code only: no real item, report, client, person, deal, price or Company OS screenshot, in
