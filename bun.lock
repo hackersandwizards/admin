@@ -6,7 +6,7 @@
       "name": "@hackersandwizards/admin",
       "devDependencies": {
         "@hackersandwizards/brand": "git+https://github.com/hackersandwizards/brand.git#v2.33.5",
-        "@hackersandwizards/scaffolding": "git+https://github.com/hackersandwizards/scaffolding.git#v5.60.2",
+        "@hackersandwizards/scaffolding": "git+https://github.com/hackersandwizards/scaffolding.git#v5.60.4",
         "@tailwindcss/typography": "0.5.20",
         "@tailwindcss/vite": "4.3.5",
         "@types/bun": "1.5.0",
@@ -243,7 +243,7 @@
 
     "@hackersandwizards/brand": ["@hackersandwizards/brand@github:hackersandwizards/brand#d7ab3e1", { "dependencies": { "puppeteer-core": "26.3.0" }, "hasInstallScript": true, "bin": { "brand-colours": "scan/colours.ts", "brand-copies": "scan/copies.ts", "brand-scan": "scan/components.ts", "brand-markers": "scan/markers.ts", "brand-elements": "scan/elements.ts", "brand-retired": "scan/retired.ts", "brand-linkedin-frame": "applications/linkedin-visuals/frame.ts", "brand-linkedin-terminal": "applications/linkedin-visuals/terminal.ts", "brand-linkedin-sketch-prompt": "applications/linkedin-visuals/sketch-prompt.ts", "brand-slide-sketch-prompt": "applications/slide-visuals/sketch-prompt.ts", "brand-mail-signature": "applications/mail-signature/cli.ts" } }, "hackersandwizards-brand-d7ab3e1", "sha512-5npDHEcw1Khr4v99LeotipKgRzSf11xWUt59k9vidpcFirRzTCP0nANNNWAJc+9GUTTQbncVhpy1kp9TOtImBw=="],
 
-    "@hackersandwizards/scaffolding": ["@hackersandwizards/scaffolding@github:hackersandwizards/scaffolding#c264066", { "dependencies": { "@astrojs/astro2tsx": "0.1.6", "@astrojs/compiler-rs": "0.6.0", "@eslint/js": "10.0.1", "@fast-check/vitest": "0.6.2", "@imagemagick/magick-wasm": "0.0.47", "@stryker-mutator/api": "10.2.0", "@stryker-mutator/core": "10.2.0", "@stryker-mutator/vitest-runner": "10.2.0", "@tesseract.js-data/deu": "1.0.0", "@tesseract.js-data/eng": "1.0.0", "@volar/language-core": "2.4.36", "@volar/typescript": "2.4.36", "chrome-devtools-mcp": "1.17.0", "dependency-cruiser": "18.9.1", "eslint-config-prettier": "10.2.0", "eslint-plugin-playwright": "2.12.3", "globals": "17.15.1", "jscpd": "5.4.4", "jsonc-parser": "3.3.1", "knip": "6.57.0", "markdownlint-cli2": "0.25.0", "oxlint": "1.99.0", "oxlint-tsgolint": "7.1.2000", "postcss-html": "2.0.1", "prettier-plugin-astro": "1.1.2", "stylelint-config-recommended": "19.1.0", "stylelint-value-no-unknown-custom-properties": "7.0.0", "tesseract.js": "7.0.0", "typescript-eslint": "8.77.0", "vitest": "5.1.2" }, "peerDependencies": { "astro": ">=7", "astrobook": ">=0.13", "eslint": ">=10", "eslint-plugin-astro": ">=1", "prettier": ">=3", "stylelint": ">=18", "typescript": ">=5 <6.1" }, "optionalPeers": ["astro", "astrobook", "eslint", "eslint-plugin-astro", "prettier", "stylelint", "typescript"], "hasInstallScript": true, "bin": { "scaffold": "bin/scaffold.ts", "check-structure": "bin/check-structure.ts", "check-confidential": "bin/check-confidential.ts", "check-staged": "bin/check-staged.ts", "check-pins": "bin/check-pins.ts", "check-lock": "template/.githooks/check-lock.ts", "chrome-mcp": "bin/chrome-mcp.ts", "scaffolding": "bin/scaffolding.ts", "scaffolding-mutation": "bin/scaffolding-mutation.ts", "scaffolding-explore": "bin/scaffolding-explore.ts", "raise-pins": "bin/raise-pins.ts", "raise-all": "bin/raise-all.ts", "push-own": "bin/push-own.ts", "with-server": "bin/with-server.ts", "check-links": "bin/check-links.ts" } }, "hackersandwizards-scaffolding-c264066", "sha512-NMixcuKveWe8YX1et5SCr0vBlLmG1ZoRdrbytL2j11wj1Q3V8obqbKCNJ1PI2GQD8rdeE3s43K76kGGFJcL2cw=="],
+    "@hackersandwizards/scaffolding": ["@hackersandwizards/scaffolding@github:hackersandwizards/scaffolding#da28458", { "dependencies": { "@astrojs/astro2tsx": "0.1.6", "@astrojs/compiler-rs": "0.6.0", "@eslint/js": "10.0.1", "@fast-check/vitest": "0.6.2", "@imagemagick/magick-wasm": "0.0.47", "@stryker-mutator/api": "10.2.0", "@stryker-mutator/core": "10.2.0", "@stryker-mutator/vitest-runner": "10.2.0", "@tesseract.js-data/deu": "1.0.0", "@tesseract.js-data/eng": "1.0.0", "@volar/language-core": "2.4.36", "@volar/typescript": "2.4.36", "chrome-devtools-mcp": "1.17.0", "dependency-cruiser": "18.9.1", "eslint-config-prettier": "10.2.0", "eslint-plugin-playwright": "2.12.3", "globals": "17.15.1", "jscpd": "5.4.4", "jsonc-parser": "3.3.1", "knip": "6.58.0", "markdownlint-cli2": "0.25.0", "oxlint": "1.99.0", "oxlint-tsgolint": "7.1.2000", "postcss-html": "2.0.1", "prettier-plugin-astro": "1.1.2", "stylelint-config-recommended": "19.1.0", "stylelint-value-no-unknown-custom-properties": "7.0.0", "tesseract.js": "7.0.0", "typescript-eslint": "8.77.0", "vitest": "5.1.2" }, "peerDependencies": { "astro": ">=7", "astrobook": ">=0.13", "eslint": ">=10", "eslint-plugin-astro": ">=1", "prettier": ">=3", "stylelint": ">=18", "typescript": ">=5 <6.1" }, "optionalPeers": ["astro", "astrobook", "eslint", "eslint-plugin-astro", "prettier", "stylelint", "typescript"], "hasInstallScript": true, "bin": { "scaffold": "bin/scaffold.ts", "check-structure": "bin/check-structure.ts", "check-confidential": "bin/check-confidential.ts", "check-staged": "bin/check-staged.ts", "check-pins": "bin/check-pins.ts", "check-lock": "template/.githooks/check-lock.ts", "chrome-mcp": "bin/chrome-mcp.ts", "scaffolding": "bin/scaffolding.ts", "scaffolding-mutation": "bin/scaffolding-mutation.ts", "scaffolding-explore": "bin/scaffolding-explore.ts", "raise-pins": "bin/raise-pins.ts", "raise-all": "bin/raise-all.ts", "push-own": "bin/push-own.ts", "with-server": "bin/with-server.ts", "check-links": "bin/check-links.ts" } }, "hackersandwizards-scaffolding-da28458", "sha512-FM+YHLCyv+kkVKHOW9wzbw6S+yVD/+qicvDbtDzuTz9yiPmU/9dLvgrgnemVvhugdDPjYUM1TfGZ+e/dy/R53A=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
@@ -997,7 +997,7 @@
 
     "fontkitten": ["fontkitten@1.0.3", "", { "dependencies": { "tiny-inflate": "^1.0.3" } }, "sha512-Wp1zXWPVUPBmfoa3Cqc9ctaKuzKAV6uLstRqlR56kSjplf5uAce+qeyYym7F+PHbGTk+tCEdkCW6RD7DX/gBZw=="],
 
-    "formatly": ["formatly@0.12.3", "", { "dependencies": { "fd-package-json": "^2.0.0", "package-manager-detector": "^1.8.0", "parse-standard-args": "^0.3.0", "tinyexec": "^1.3.1", "zod": "^4.2.0" }, "bin": { "formatly": "bin/index.mjs" } }, "sha512-jGtjZLVw6OXvfwqxrxYBc+x+CxmOcMT/KjZagmkrYCQTEtQxJPablRqZPFSNq75drNsHsadjb1djIsE9KE705w=="],
+    "formatly": ["formatly@0.14.0", "", { "dependencies": { "fd-package-json": "^2.0.0", "package-manager-detector": "^1.8.0", "parse-standard-args": "^0.6.0", "tinyexec": "^1.3.1", "zod": "^4.2.0" }, "bin": { "formatly": "bin/index.mjs" } }, "sha512-u0TAvQ2eDBofHhrvHVmNkxDeOwk6vlrchZIqGD5ZSaos6d3jzvavgcfec9GAcOLucscCK5qBG/7DDHZ7g1q8ig=="],
 
     "fsevents": ["fsevents@2.3.3", "", { "os": "darwin", "hasInstallScript": true }, "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw=="],
 
@@ -1159,7 +1159,7 @@
 
     "kleur": ["kleur@3.0.3", "", {}, "sha512-eTIzlVOSUR+JxdDFepEYcBMtZ9Qqdef+rnzWdRZuMbOywu5tO2w2N7rqjoANZ5k9vywhL6Br1VRjUIgTQx4E8w=="],
 
-    "knip": ["knip@6.57.0", "", { "dependencies": { "formatly": "^0.12.3", "get-tsconfig": "4.14.7", "globster": "^1.0.2", "jiti": "^2.7.0", "oxc-parser": "^0.162.0", "oxc-resolver": "11.25.0", "picomatch": "^4.0.7", "smol-toml": "^1.9.1", "strip-json-comments": "5.0.3", "unbash": "^6.0.6", "yaml": "^2.9.1" }, "bin": { "knip": "bin/knip.js", "knip-bun": "bin/knip-bun.js" } }, "sha512-F/cqjUy10RKqdWN241Qx4CGNmifNr+Evk7NKp9fO8dLfTOjVqjfkpzZdzMdvkObHD+wtc1kvjP/HXCT6WLzXog=="],
+    "knip": ["knip@6.58.0", "", { "dependencies": { "formatly": "^0.14.0", "get-tsconfig": "4.14.8", "globster": "^1.0.2", "jiti": "^2.7.0", "oxc-parser": "^0.162.0", "oxc-resolver": "11.25.0", "picomatch": "^4.0.7", "smol-toml": "^1.9.1", "strip-json-comments": "5.0.3", "unbash": "^6.0.6", "yaml": "^2.9.1" }, "bin": { "knip": "bin/knip.js", "knip-bun": "bin/knip-bun.js" } }, "sha512-8nsR2coSp3AS4uFclRFVX5DOAS3Fi9SFhPUj3ztW2M+xKzfVP7xXqx9drWlcOFj9hLACQt6rhVtmcjCiiGIHpg=="],
 
     "levn": ["levn@0.4.1", "", { "dependencies": { "prelude-ls": "^1.2.1", "type-check": "~0.4.0" } }, "sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ=="],
 
@@ -1355,7 +1355,7 @@
 
     "parse-ms": ["parse-ms@4.0.0", "", {}, "sha512-TXfryirbmq34y8QBwgqCVLi+8oA3oWx2eAnSn62ITyEhEYaWRlVZ2DvMM9eZbMs/RfxPu/PK/aBLyGj4IrqMHw=="],
 
-    "parse-standard-args": ["parse-standard-args@0.3.0", "", { "dependencies": { "@standard-schema/spec": "^1.1.0" }, "peerDependencies": { "@clack/prompts": ">=0.11" }, "optionalPeers": ["@clack/prompts"] }, "sha512-SH663jox6V7vxSZgroZJw9DgvSbcNHWOnjHjgvsPyj0/+OIbFraNJyDQbA+ATaAUIi0OGAmV27bIGUgcAEM41g=="],
+    "parse-standard-args": ["parse-standard-args@0.6.0", "", { "dependencies": { "@standard-schema/spec": "^1.1.0" } }, "sha512-2fFKoQGwUKj78wdv8hIR3xGXVMqDW6hwdLts7rZXn5dcpmFu1VAYAqDYOYutcDyRR6EFhFWk51UpZJ1PiO6U/A=="],
 
     "path-browserify": ["path-browserify@1.0.1", "", {}, "sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g=="],
 
@@ -1815,7 +1815,7 @@
 
     "katex/commander": ["commander@15.1.0", "", {}, "sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ=="],
 
-    "knip/get-tsconfig": ["get-tsconfig@4.14.7", "", { "dependencies": { "resolve-pkg-maps": "^1.0.0" } }, "sha512-uT5DTS9DxGH3MRSl+tqgUAeHHOG9eiJQQS6U3fWoP3W2o3qeo8EZTGXVy97+/0RGZTykasxCr2coaVs/vGsujA=="],
+    "knip/get-tsconfig": ["get-tsconfig@4.14.8", "", { "dependencies": { "resolve-pkg-maps": "^1.0.0" } }, "sha512-aqQA2jGYL4N1yJe7hVWK/XqClvOfnRf5xfUU/cvML3TSVv57LBHrpJmFjnH/6WjNYY8K94nwD51VdtpSmIAfLg=="],
 
     "markdown-it/entities": ["entities@8.1.0", "", {}, "sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA=="],
 
