@@ -15,9 +15,7 @@ handling that prevents data loss, security measures, or accessibility basics.
 ## Look before you change
 
 Before you plan or change code, look up what the table names. Working, Unique, Easy and Brief apply
-to every change, the other rows where it adds a decision, a type, a module or a file. Where the
-installed scaffolding offers it, start with `bun run scaffolding evidence <path>...`: similar
-functions, files that change together, commits per file. Where the folder has no code yet, look at
+to every change, the other rows where it adds a decision, a type, a module or a file. Where the folder has no code yet, look at
 the nearest comparable module, if there is one. A find is a reason to look closer, never an order to
 refactor. The reply that hands the change over names each find that mattered with file and line and
 what you did with it, those left alone included, however short the reply is.
