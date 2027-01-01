@@ -5,7 +5,12 @@
     "type": "command",
     "command": "bash .claude/statusline-command.sh"
   },
-  "claudeMdExcludes": ["/Users/*/.claude/rules/**", "/home/*/.claude/rules/**"],
+  "claudeMdExcludes": [
+    "/Users/*/.claude/rules/**",
+    "/home/*/.claude/rules/**",
+    "/Users/*/.claude-defense/rules/**",
+    "/home/*/.claude-defense/rules/**"
+  ],
   "hooks": {
     "SessionStart": [
       {
